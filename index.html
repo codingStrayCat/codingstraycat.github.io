@@ -657,6 +657,8 @@
     .badge__small { font-size: 10.5px; opacity: .82; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; }
     .badge__big   { font-size: 16px; font-weight: 700; letter-spacing: -.005em; }
 
+    .play-web { display: flex; justify-content: center; margin-top: 14px; }
+
     /* ──────────────────────── modes strip ─────────────────────── */
     .modes {
       margin: 56px auto 0;
@@ -1093,6 +1095,15 @@
       </a>
     </div>
 
+    <div class="play-web">
+      <a class="contact-btn" href="/play/">
+        <svg class="contact-btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M8 5v14l11-7z"/>
+        </svg>
+        <span data-i18n="play.web">브라우저에서 바로 플레이</span>
+      </a>
+    </div>
+
     <section class="modes" aria-label="game modes">
       <p class="modes__label" data-i18n="modes.label">5 modes</p>
       <div class="mode-chips">
@@ -1170,6 +1181,7 @@
       ko: {
         "nav.contact": "문의",
         "nav.download": "다운로드",
+        "play.web": "브라우저에서 바로 플레이",
         "hero.eyebrow": "지금 즐기는 중",
         "hero.title": "사과게임",
         "hero.subtitle": "Apple Pop",
@@ -1200,6 +1212,7 @@
       en: {
         "nav.contact": "Contact",
         "nav.download": "Download",
+        "play.web": "Play in browser",
         "hero.eyebrow": "Now playing",
         "hero.title": "Apple Pop",
         "hero.subtitle": "사과게임",
