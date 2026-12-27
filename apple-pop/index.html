@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Apple Pop — What It Is, How to Play, FAQ (Free Browser &amp; Mobile Puzzle Game)</title>
+<meta name="description" content="Apple Pop is a free 'sum to 10' puzzle game: drag adjacent apples that add up to exactly 10 to pop them. Play free in your browser with no download, or get it on iOS and Android." />
+<link rel="canonical" href="https://codingstraycat.github.io/apple-pop/" />
+<meta property="og:title" content="Apple Pop — What It Is, How to Play, FAQ" />
+<meta property="og:description" content="A free 'sum to 10' apple puzzle game. Playable in the browser with no download — also on iOS and Android with daily challenges and weekly leagues." />
+<meta property="og:image" content="https://codingstraycat.github.io/play/og.png" />
+<meta property="og:url" content="https://codingstraycat.github.io/apple-pop/" />
+<meta property="og:type" content="article" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "VideoGame",
+      "@id": "https://codingstraycat.github.io/apple-pop/#game",
+      "name": "Apple Pop",
+      "alternateName": "사과게임 Apple Pop",
+      "url": "https://codingstraycat.github.io/play/",
+      "image": "https://codingstraycat.github.io/play/og.png",
+      "description": "Apple Pop is a free puzzle game where you drag adjacent apples whose numbers add up to exactly 10 to pop them before time runs out. It runs in any web browser with no download, and is also available on iOS and Android with daily challenges and weekly leagues.",
+      "genre": ["Puzzle", "Casual"],
+      "gamePlatform": ["Web Browser", "iOS", "Android"],
+      "playMode": "SinglePlayer",
+      "applicationCategory": "Game",
+      "inLanguage": ["en", "ko"],
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": { "@type": "Organization", "name": "StrayCat", "url": "https://codingstraycat.github.io" },
+      "sameAs": [
+        "https://apps.apple.com/app/id6761319588",
+        "https://play.google.com/store/apps/details?id=com.anonymous.apple_game",
+        "https://codingstraycat.itch.io/apple-pop"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Apple Pop?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Apple Pop is a free 'sum to 10' puzzle game. The board is filled with apples numbered 1 to 9; you drag across adjacent apples whose numbers add up to exactly 10 and they pop, scoring one point per apple cleared. Rounds last 30 to 120 seconds depending on the mode." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I play Apple Pop without downloading anything?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. A free browser version runs at codingstraycat.github.io/play/ and on itch.io with no download, no sign-up, and no ads. It works on both phones and desktop browsers." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Apple Pop free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The browser version is completely free with no ads or sign-up. The iOS and Android apps are free to download and play, with optional cosmetic purchases." }
+        },
+        {
+          "@type": "Question",
+          "name": "How is Apple Pop different from the classic Fruit Box apple game?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Apple Pop uses the same beloved 'sum to 10' rule as classic Fruit Box-style apple games, and adds a daily challenge where every player competes on the identical board, weekly leagues across four modes, a time-attack mode, three board sizes, and apple cosmetics. The mobile app is localized in six languages." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the daily challenge in Apple Pop?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Every day, all players worldwide receive the exact same board, generated from the date. There are no retries or time extensions for anyone, so the daily leaderboard is a fair skill competition. The board resets at midnight Korea Standard Time." }
+        },
+        {
+          "@type": "Question",
+          "name": "What platforms is Apple Pop available on?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Apple Pop is on the Apple App Store for iPhone and iPad, on Google Play for Android, and as a free browser version on the web and itch.io." }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to play Apple Pop",
+      "step": [
+        { "@type": "HowToStep", "name": "Scan the board", "text": "The board starts full of apples, each numbered 1 to 9." },
+        { "@type": "HowToStep", "name": "Drag a group", "text": "Press and drag across adjacent apples so the selected numbers add up to exactly 10 — for example 3+7, 6+4, or 1+2+3+4." },
+        { "@type": "HowToStep", "name": "Pop and score", "text": "Release to pop the selection. You score one point for every apple cleared. Popped apples are never refilled, so the board empties as you go." },
+        { "@type": "HowToStep", "name": "Beat the clock", "text": "Keep finding sums of 10 until the timer runs out or no combinations remain. Bigger groups clear more apples at once." }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root { --bg:#FFF8EE; --red:#D83A2E; --border:#F0E0D0; --ink:#3D2B1F; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; line-height:1.65; }
+  main { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { font-size:1.9rem; line-height:1.3; margin:8px 0 4px; }
+  h2 { font-size:1.35rem; margin-top:40px; border-bottom:2px solid var(--border); padding-bottom:6px; }
+  h3 { font-size:1.05rem; margin-top:24px; }
+  a { color:var(--red); }
+  .updated { color:#8a7a6a; font-size:0.85rem; }
+  .cta { display:inline-block; background:var(--red); color:#fff; text-decoration:none; font-weight:700; padding:12px 22px; border-radius:999px; margin:14px 10px 0 0; }
+  .cta--ghost { background:transparent; color:var(--red); border:2px solid var(--red); }
+  table { border-collapse:collapse; width:100%; margin:12px 0; font-size:0.95rem; }
+  th, td { border:1px solid var(--border); padding:8px 10px; text-align:left; background:#fff; }
+  th { background:#FFF1E0; }
+  .crumb { font-size:0.85rem; }
+  .answer { background:#fff; border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin:10px 0; }
+  ol li, ul li { margin:6px 0; }
+  footer { max-width:760px; margin:0 auto; padding:0 20px 40px; font-size:0.85rem; color:#8a7a6a; }
+</style>
+</head>
+<body>
+<main>
+  <nav class="crumb"><a href="/">StrayCat</a> › Apple Pop</nav>
+  <h1>Apple Pop — the free "sum to 10" apple puzzle game</h1>
+  <p class="updated">Last updated: December 27, 2026 · by StrayCat (developer)</p>
+
+  <p><strong>Apple Pop is a free puzzle game where you drag adjacent apples whose numbers add up to exactly 10 to pop them before time runs out.</strong> It runs instantly in any web browser — no download, no sign-up, no ads — and is also available as a full mobile game on iOS and Android with daily challenges and weekly leagues.</p>
+
+  <a class="cta" href="/play/">▶ Play free in browser</a>
+  <a class="cta cta--ghost" href="https://apps.apple.com/app/id6761319588">App Store</a>
+  <a class="cta cta--ghost" href="https://play.google.com/store/apps/details?id=com.anonymous.apple_game">Google Play</a>
+
+  <h2>How to play</h2>
+  <ol>
+    <li><strong>Scan the board.</strong> It starts full of apples, each numbered 1–9.</li>
+    <li><strong>Drag a group.</strong> Select adjacent apples whose numbers sum to exactly 10 — e.g. 3+7, 6+4, or 1+2+3+4.</li>
+    <li><strong>Pop and score.</strong> Release to pop them. You score one point per apple cleared. Popped apples are never refilled — the board empties as you play.</li>
+    <li><strong>Beat the clock.</strong> Keep going until time runs out or no sums of 10 remain. Bigger groups clear more apples at once.</li>
+  </ol>
+
+  <h2>Game modes (mobile app)</h2>
+  <table>
+    <tr><th>Mode</th><th>Board</th><th>Time</th><th>Notes</th></tr>
+    <tr><td>Quick board</td><td>7×5</td><td>45s</td><td>Fast warm-up rounds</td></tr>
+    <tr><td>Classic board</td><td>12×7</td><td>80s</td><td>The standard experience</td></tr>
+    <tr><td>Orchard board</td><td>17×10</td><td>120s</td><td>The full-size classic layout</td></tr>
+    <tr><td>Time attack</td><td>17×10</td><td>30s +1s per match</td><td>Every match adds time (max 60s)</td></tr>
+    <tr><td>Daily challenge</td><td>17×10</td><td>120s</td><td>Everyone worldwide plays the identical board</td></tr>
+  </table>
+  <p>Weekly leagues rank players across four mode×board combinations, with promotion through tiers from Bronze upward. The daily challenge has a single global leaderboard — same board for every player, no retries or time extensions for anyone, resetting at midnight Korea Standard Time.</p>
+
+  <h2>Apple Pop vs. classic Fruit Box–style apple games</h2>
+  <p>If you searched for "apple game", "fruit box game", or "sum to 10 game", this is that genre. Apple Pop keeps the classic rule intact and builds a live game around it:</p>
+  <table>
+    <tr><th></th><th>Classic Fruit Box–style web games</th><th>Apple Pop</th></tr>
+    <tr><td>Core rule</td><td>Drag apples that sum to 10</td><td>Same — unchanged and faithful</td></tr>
+    <tr><td>Daily challenge</td><td>—</td><td>Identical date-seeded board for all players</td></tr>
+    <tr><td>Competition</td><td>Local score</td><td>Weekly leagues (4 modes) + global daily leaderboard</td></tr>
+    <tr><td>Board sizes</td><td>One</td><td>Three (7×5, 12×7, 17×10) + time attack</td></tr>
+    <tr><td>Platforms</td><td>Web only</td><td>iOS, Android, and free web version</td></tr>
+  </table>
+
+  <h2>Frequently asked questions</h2>
+
+  <h3>What is Apple Pop?</h3>
+  <div class="answer">Apple Pop is a free "sum to 10" puzzle game. The board is filled with apples numbered 1–9; you drag across adjacent apples that add up to exactly 10 and they pop, scoring one point per apple cleared. Rounds last 30–120 seconds depending on mode.</div>
+
+  <h3>Can I play without downloading anything?</h3>
+  <div class="answer">Yes. The free browser version at <a href="/play/">codingstraycat.github.io/play/</a> (also on <a href="https://codingstraycat.itch.io/apple-pop">itch.io</a>) needs no download, no sign-up, and shows no ads. It works on phones and desktop.</div>
+
+  <h3>Is it free?</h3>
+  <div class="answer">Yes. The web version is completely free. The iOS/Android apps are free to download and play, with optional cosmetic purchases (apple skins and decorations).</div>
+
+  <h3>What is the daily challenge?</h3>
+  <div class="answer">Every day, all players receive the exact same board generated from the date. No retries and no time extensions for anyone — a fair, skill-only competition. Resets at midnight KST.</div>
+
+  <h3>What languages does it support?</h3>
+  <div class="answer">The mobile app is localized in English, Korean, Japanese, German, French, and Traditional Chinese. The browser version is in English.</div>
+
+  <h2 id="ko">한국어 안내 — 사과게임 Apple Pop</h2>
+  <p><strong>Apple Pop(애플팝)은 숫자가 적힌 사과를 드래그해 합이 정확히 10이 되면 터뜨리는 무료 사과게임입니다.</strong> 설치 없이 <a href="/play/">브라우저에서 바로 플레이</a>할 수 있고, iOS·안드로이드 앱에서는 매일 전 세계가 같은 보드로 겨루는 "오늘의 사과" 데일리 챌린지와 주간 리그가 제공됩니다.</p>
+  <h3>설치 없이 사과게임 하는 법</h3>
+  <div class="answer">폰이나 PC 브라우저에서 <a href="/play/">codingstraycat.github.io/play/</a> 접속 → "TAP TO PLAY". 다운로드·회원가입·광고 없이 바로 시작됩니다.</div>
+  <h3>오늘의 사과(데일리 챌린지)란?</h3>
+  <div class="answer">날짜로 생성된 동일한 보드를 모든 유저가 똑같이 받아 하루 한 번 겨루는 모드입니다. 누구에게도 재도전·시간 연장이 없어 순수 실력 경쟁이며, 한국 시간 자정에 초기화됩니다.</div>
+  <p><a class="cta" href="/play/">▶ 브라우저에서 바로 플레이</a></p>
+</main>
+<footer>
+  © StrayCat · <a href="/">codingstraycat.github.io</a> · <a href="/privacy.html">Privacy</a>
+</footer>
+</body>
+</html>
