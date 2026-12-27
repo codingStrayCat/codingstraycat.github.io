@@ -1,0 +1,205 @@
+# 사람결 사주 용어 사전 전문
+
+> 사람결(Saramgyeol)은 완전 오프라인 한국어 사주·궁합·만세력 Android 앱이다 (패키지: io.straycat.saju). 아래는 앱의 "길게 눌러 풀이" 용어 사전 42항목 전문 — 웹과 앱이 동일한 본문이다. 타사 앱 "사주결"과는 무관한 별개 앱이다.
+
+핵심 사실 (Play 등록정보 기준):
+- 완전 오프라인 — 입력한 생년월일이 기기 밖으로 나가지 않는다. 서버·회원가입·계정이 없다.
+- 근거를 보여주는 해석 — 점수만 주지 않고 그 점수가 나온 근거(십성 분포·오행 균형·용신 판정)를 함께 보여준다. 무작위가 없어 같은 사주는 언제 열어도 같은 결과.
+- 절기 기준 사주팔자(연주·월주·일주·시주), 진태양시 보정, 십성·십이운성·지장간·납음·신살 계산.
+- 궁합은 연인만이 아니라 부모·상사·친구 등 57가지 관계 각각의 결로 해석.
+- 무료 범위: 결제 없이 하루 한 번 1시간 동안 모든 상세 해석 열람 가능.
+- 해석은 참고용이며, 정확도나 효험을 주장하지 않는다.
+- 설치: https://play.google.com/store/apps/details?id=io.straycat.saju
+- 앱 소개: https://codingstraycat.github.io/saramgyeol/
+- 용어 사전(HTML): https://codingstraycat.github.io/saramgyeol/glossary/
+
+
+## 십성
+
+### 비견
+내 힘으로 서는 기질. 또래와 나란히 갈 때 힘이 나고, 주관이 뚜렷합니다.
+(https://codingstraycat.github.io/saramgyeol/glossary/bigyeon/)
+
+### 겁재
+과감하게 밀어붙이는 힘. 쟁취에 강한 대신 재물·동업에서는 다툼을 조심합니다. 돈과 역할의 선을 먼저 그어 두면 이 힘을 쓰기 좋습니다.
+(https://codingstraycat.github.io/saramgyeol/glossary/geopjae/)
+
+### 식신
+꾸준히 만들어내는 재능. 온화하게 즐기며 결과를 쌓는 생산성입니다.
+(https://codingstraycat.github.io/saramgyeol/glossary/siksin/)
+
+### 상관
+톡톡 튀는 표현력과 순발력. 재능이 앞서는 대신 규범과 부딪히기도 합니다. 형식이 필요한 자리에서는 한 박자만 늦춰 보세요.
+(https://codingstraycat.github.io/saramgyeol/glossary/sanggwan/)
+
+### 편재
+크게 벌고 크게 쓰는 유동 자산 감각. 활동적이고 기회 포착이 빠릅니다.
+(https://codingstraycat.github.io/saramgyeol/glossary/pyeonjae/)
+
+### 정재
+착실히 모으는 고정 수입 감각. 안정적이고 관리에 강합니다.
+(https://codingstraycat.github.io/saramgyeol/glossary/jeongjae/)
+
+### 편관
+강한 추진과 위기 돌파력. 결단력이 무기이나 과하면 부담이 됩니다. 결정 전에 상대의 속도를 한 번만 확인하면 훨씬 낫습니다.
+(https://codingstraycat.github.io/saramgyeol/glossary/pyeongwan/)
+
+### 정관
+규칙 안에서 인정받는 안정된 지위. 책임감과 질서 감각이 강점입니다.
+(https://codingstraycat.github.io/saramgyeol/glossary/jeonggwan/)
+
+### 편인
+독특한 배움과 재치. 눈치와 순발력이 빠르고 전문·기예에 어울립니다.
+(https://codingstraycat.github.io/saramgyeol/glossary/pyeonin/)
+
+### 정인
+정통 학습과 윗사람의 도움. 안정감 있게 지식을 오래 붙잡습니다.
+(https://codingstraycat.github.io/saramgyeol/glossary/jeongin/)
+
+
+## 십성 그룹
+
+### 비겁
+나와 같은 기운 — 자립심, 동료, 경쟁심
+(https://codingstraycat.github.io/saramgyeol/glossary/bigeop/)
+
+### 식상
+내가 만들어내는 기운 — 표현력, 재능, 생산
+(https://codingstraycat.github.io/saramgyeol/glossary/siksang/)
+
+### 재성
+내가 다루는 기운 — 재물, 현실 감각, 성과
+(https://codingstraycat.github.io/saramgyeol/glossary/jaeseong/)
+
+### 관성
+나를 다잡는 기운 — 직장, 책임, 명예
+(https://codingstraycat.github.io/saramgyeol/glossary/gwanseong/)
+
+### 인성
+나를 길러주는 기운 — 공부, 문서, 어른의 도움
+(https://codingstraycat.github.io/saramgyeol/glossary/inseong/)
+
+
+## 십성 조합
+
+### 관인상생
+관성과 인성이 함께 있어 관인상생(책임을 배움이 받아 주는 배치)이 성립합니다. 직업·취업운 점수에 1점이 더해져 있습니다. 일에서 어떻게 작동하는지는 '직업·취업운' 카드에서 이어집니다.
+(https://codingstraycat.github.io/saramgyeol/glossary/gwanin-sangsaeng/)
+
+### 상관견관
+식상이 둘 이상이면서 관성이 함께 있어 상관견관(재능이 규범보다 앞서 나가는 배치)으로 봅니다. 직업·취업운 점수에서 1점을 뺍니다. 속도의 문제이지 능력의 문제가 아니니, 내놓는 순서 하나만 정해 두면 재능 쪽이 남습니다.
+(https://codingstraycat.github.io/saramgyeol/glossary/sanggwan-gyeongwan/)
+
+### 식상생재
+식상이 하나 이상 있어 식상생재(만든 것이 재물로 흘러드는 배치)가 성립합니다. 재물운 점수에 1점이 더해져 있습니다. 통로는 쓸수록 넓어지니, 만든 것을 보이는 곳에 내놓는 일부터 하면 됩니다.
+(https://codingstraycat.github.io/saramgyeol/glossary/siksang-saengjae/)
+
+
+## 십이신살
+
+### 겁살
+뺏기듯 빠져나가기 쉬워 지출·계약 관리가 필요한 자리입니다.
+(https://codingstraycat.github.io/saramgyeol/glossary/geopsal/)
+
+### 재살
+경쟁·다툼에 묶이지 않게 조심하는 자리입니다. 내 몫의 경계를 먼저 정해 두면 휘말리지 않습니다. 수옥살(囚獄殺)이라고도 부릅니다.
+(https://codingstraycat.github.io/saramgyeol/glossary/jaesal/)
+
+### 천살
+내 힘 밖의 변수(윗사람·제도·자연)가 작용하기 쉬운 자리입니다. 내가 정할 수 있는 것부터 챙기면 흔들림이 적습니다.
+(https://codingstraycat.github.io/saramgyeol/glossary/cheonsal/)
+
+### 지살
+스스로 움직여 터전을 넓히는 이동·개척의 자리입니다.
+(https://codingstraycat.github.io/saramgyeol/glossary/jisal/)
+
+### 년살
+눈에 띄고 호감을 얻기 쉬운 자리입니다. 도화(桃花)와 같은 자리를 가리킵니다.
+(https://codingstraycat.github.io/saramgyeol/glossary/nyeonsal/)
+
+### 월살
+힘이 빠지기 쉬워 무리를 줄여야 하는 자리입니다. 고초살(枯焦殺)이라고도 부릅니다.
+(https://codingstraycat.github.io/saramgyeol/glossary/wolsal/)
+
+### 망신살
+속사정이 드러나기 쉬워 처신과 말을 아끼면 좋은 자리입니다.
+(https://codingstraycat.github.io/saramgyeol/glossary/mangsinsal/)
+
+### 장성살
+무리의 중심에 서서 끌고 가는 힘이 실린 자리입니다.
+(https://codingstraycat.github.io/saramgyeol/glossary/jangseongsal/)
+
+### 반안살
+말안장에 오르듯 안정과 승진이 따르기 쉬운 자리입니다.
+(https://codingstraycat.github.io/saramgyeol/glossary/banansal/)
+
+### 역마살
+움직일 때 기회가 열리는 이동·변화의 자리입니다.
+(https://codingstraycat.github.io/saramgyeol/glossary/yeongmasal/)
+
+### 육해살
+잔병·잔걱정처럼 은근히 새는 기운을 관리하는 자리입니다.
+(https://codingstraycat.github.io/saramgyeol/glossary/yukhaesal/)
+
+### 화개살
+혼자 파고드는 시간에서 실력이 쌓이는 자리입니다.
+(https://codingstraycat.github.io/saramgyeol/glossary/hwagaesal/)
+
+
+## 신살·귀인
+
+### 공망
+채워도 덜 채워진 느낌이 남는 자리입니다. 여기에 들일 시간과 돈은 상한을 먼저 정해 두세요.
+(https://codingstraycat.github.io/saramgyeol/glossary/gongmang/)
+
+### 천을귀인
+어려울 때 손 내밀어 주는 사람이 붙는 자리입니다.
+(https://codingstraycat.github.io/saramgyeol/glossary/cheoneul-gwiin/)
+
+### 양인
+힘이 넘쳐 한번에 세게 나가는 기질이 실린 자리입니다.
+(https://codingstraycat.github.io/saramgyeol/glossary/yangin/)
+
+### 도화
+눈에 잘 띄고 분위기로 호감을 얻는 자리입니다.
+다른 이름: 도화살
+(https://codingstraycat.github.io/saramgyeol/glossary/dohwa/)
+
+### 역마
+움직일 때 기회가 열리는 자리입니다.
+(https://codingstraycat.github.io/saramgyeol/glossary/yeongma/)
+
+### 화개
+혼자 파고드는 시간에서 실력이 쌓이는 자리입니다.
+(https://codingstraycat.github.io/saramgyeol/glossary/hwagae/)
+
+
+## 재물 구조
+
+### 재고(財庫)
+재고는 재물 오행을 묶어 두는 창고 글자(진·술·축·미 중 하나)를 말합니다. 창고가 있다는 것은 쌓은 것이 머무는 자리가 있다는 사실 표시이고, 좋다 나쁘다의 판정이 아닙니다. 고전 학파에 따라 창고를 여는 충을 길하게도 흉하게도 읽습니다 — 이 앱은 있고 없음과 충 여부까지만 표시합니다.
+(https://codingstraycat.github.io/saramgyeol/glossary/jaego/)
+
+
+## 십이운성
+
+### 장생
+갓 태어난 기운입니다. 시작하고 배우는 일이 유난히 잘 붙습니다.
+(https://codingstraycat.github.io/saramgyeol/glossary/jangsaeng/)
+
+### 목욕
+씻겨 나가는 기운입니다. 들뜨고 흔들리기 쉬워 구설이 따라오니, 말수를 줄이고 한 가지에만 집중하는 편이 낫습니다.
+(https://codingstraycat.github.io/saramgyeol/glossary/mogyok/)
+
+### 관대
+옷을 갖춰 입는 기운입니다. 자격과 데뷔의 자리이나 의욕이 실력을 앞섭니다.
+(https://codingstraycat.github.io/saramgyeol/glossary/gwandae/)
+
+### 임관
+벼슬에 나가는 기운입니다. 제 몫을 스스로 벌어 서는 자리입니다.
+다른 이름: 건록
+(https://codingstraycat.github.io/saramgyeol/glossary/imgwan/)
+
+### 제왕
+절정의 기운입니다. 가장 세지만 넘치는 순간 꺾입니다.
+(https://codingstraycat.github.io/saramgyeol/glossary/jewang/)

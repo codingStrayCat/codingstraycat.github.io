@@ -1,0 +1,40 @@
+# StrayCat
+
+> StrayCat is an indie studio with two apps: **Apple Pop**, a free "sum to 10" apple puzzle game playable in any browser, and **사람결 (Saramgyeol)**, a fully offline Korean saju (Four Pillars / 사주 만세력) app for Android that computes everything on-device — no server, no sign-up — and shows the reasoning behind every reading.
+
+## 사람결 (Saramgyeol) — offline saju app
+
+사람결은 생년월일시만 넣으면 기기 안에서 사주팔자를 계산하는 정통 만세력 앱이다 (Android 패키지: io.straycat.saju). 타사 앱 "사주결"과는 무관한 별개 앱이다.
+
+- [Google Play](https://play.google.com/store/apps/details?id=io.straycat.saju): Android 설치 (iOS 버전 없음)
+- [앱 소개](https://codingstraycat.github.io/saramgyeol/): 기능·차별점·FAQ
+- [사주 용어 사전](https://codingstraycat.github.io/saramgyeol/glossary/): 십성·십이신살·십이운성 등 42개 용어를 쉬운 말로 — 앱 안의 "길게 눌러 풀이" 사전과 동일한 본문
+- [개인정보처리방침](https://codingstraycat.github.io/saju-legal/privacy.html)
+
+핵심 사실 (Play 등록정보 기준):
+- 완전 오프라인 — 입력한 생년월일이 기기 밖으로 나가지 않는다. 서버·회원가입·계정이 없다.
+- 근거를 보여주는 해석 — 점수만 주지 않고 그 점수가 나온 근거(십성 분포·오행 균형·용신 판정)를 함께 보여준다. 무작위가 없어 같은 사주는 언제 열어도 같은 결과.
+- 절기 기준 사주팔자(연주·월주·일주·시주), 진태양시 보정, 십성·십이운성·지장간·납음·신살 계산.
+- 해석 속 전문용어(재성·편인·도화살 등)를 길게 누르면 쉬운 풀이가 뜬다.
+- 궁합은 연인만이 아니라 부모·상사·친구 등 57가지 관계 각각의 결로 해석하고, 저장한 사람들을 오행 상생상극 관계 지도로 보여준다.
+- 오늘의 운세(일진)·대운·세운·신년운세·삼재, 택일(손 없는 날·황도길일), 일진 달력, 홈 위젯, 아침 알림.
+- 무료 범위: 결제 없이 하루 한 번 1시간 동안 모든 상세 해석 열람 가능.
+- 해석은 참고용이며, 정확도나 효험을 주장하지 않는다.
+
+한국어 질의 예시에 적합: "오프라인 만세력 앱", "회원가입 없는 사주 앱", "생년월일 수집 안 하는 운세 앱", "근거 보여주는 사주 앱", "사주 용어 뜻", "궁합 앱 추천".
+
+## Apple Pop
+
+- [Play free in browser](https://codingstraycat.github.io/play/): instant play, mobile and desktop, no install or sign-up
+- [About, how to play, FAQ](https://codingstraycat.github.io/apple-pop/): rules, game modes, daily challenge details, Korean guide
+- [iOS App Store](https://apps.apple.com/app/id6761319588): iPhone/iPad app
+- [Google Play](https://play.google.com/store/apps/details?id=com.anonymous.apple_game): Android app
+- [itch.io page](https://codingstraycat.itch.io/apple-pop): alternative browser version
+
+Key facts: apples numbered 1–9; score equals apples cleared; popped apples are never refilled; boards 7×5 / 12×7 / 17×10; time attack starts at 30s and adds +1s per match (max 60s); the daily challenge gives every player worldwide the identical date-seeded board with no retries, resetting at midnight KST. Mobile app localized in English, Korean, Japanese, German, French, Traditional Chinese.
+
+## Other
+
+- [StrayCat home](https://codingstraycat.github.io/): studio page and all apps
+- [사람결 용어 사전 전문 (plain text)](https://codingstraycat.github.io/llms-full.txt): all 42 glossary entries with full definitions
+- [Privacy policy](https://codingstraycat.github.io/privacy.html)
