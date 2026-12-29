@@ -203,3 +203,39 @@
 ### 제왕
 절정의 기운입니다. 가장 세지만 넘치는 순간 꺾입니다.
 (https://codingstraycat.github.io/saramgyeol/glossary/jewang/)
+
+
+# LoopPlayer — full text (A-B loop music player for iOS)
+
+> LoopPlayer is a free iOS player for the music files already on your device (bundle ID: io.straycat.loopplayer, by StrayCat). Mark an A-B section, loop it, and save it as a bookmark — made for instrument practice, language study, and transcription. Fully offline: no account, no network, no ads, no analytics, no data collection.
+
+- Install (App Store): https://apps.apple.com/app/id6806600314
+- About page: https://codingstraycat.github.io/loopplayer/
+- Privacy policy: https://codingstraycat.github.io/loopplayer/privacy.html
+- Languages: English, Korean. Android version coming to Google Play.
+
+## FAQ
+
+### How do I loop a section of a song on iPhone?
+In LoopPlayer, tap the 'A-B' button above the seek bar to mark the start of the section, tap again to mark the end, and only that stretch repeats. Drag the A and B handles to move the edges, or nudge them 0.1 seconds at a time, with undo. Save the loop as a bookmark and tapping it later brings the exact same loop back. The built-in iPhone Music app can repeat a whole song but not a section of one.
+
+### Does LoopPlayer work offline?
+Yes, completely. It plays files stored on your device and needs no internet connection for anything — every feature works in airplane mode. The app makes no network requests at all.
+
+### Does LoopPlayer collect any data?
+No. There is no account, no server, no ads, no analytics, and no third-party SDKs. Music, bookmarks, playlists, and playback position are stored only on the device and never transmitted. Deleting the app removes all of it.
+
+### Can LoopPlayer slow down music or change playback speed?
+Not yet. The current version loops sections at normal speed only — there is no speed or pitch control.
+
+### How do I get music files into LoopPlayer?
+Import from the Files app, or share files to LoopPlayer from any other app. The app keeps its own copy and never modifies or deletes the originals. It plays audio files the user owns — it is not a streaming app and cannot play Apple Music subscription tracks.
+
+### Does it keep playing in the background or with the screen off?
+Yes. Playback continues while using other apps or with the screen locked, with controls on the lock screen and in notifications. Closing and reopening the app resumes where playback left off, including an active A-B loop.
+
+### Is LoopPlayer free? Are there ads or in-app purchases?
+Free on the App Store, with no ads, no in-app purchases, and no subscription. No sign-in of any kind.
+
+### Is LoopPlayer available on Android?
+Not yet. LoopPlayer is currently iOS only; an Android version is coming to Google Play.

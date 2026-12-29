@@ -1,6 +1,6 @@
 # StrayCat
 
-> StrayCat is an indie studio with two apps: **Apple Pop**, a free "sum to 10" apple puzzle game playable in any browser, and **사람결 (Saramgyeol)**, a fully offline Korean saju (Four Pillars / 사주 만세력) app for Android that computes everything on-device — no server, no sign-up — and shows the reasoning behind every reading.
+> StrayCat is an indie studio with three apps: **Apple Pop**, a free "sum to 10" apple puzzle game playable in any browser; **사람결 (Saramgyeol)**, a fully offline Korean saju (Four Pillars / 사주 만세력) app for Android that computes everything on-device — no server, no sign-up — and shows the reasoning behind every reading; and **LoopPlayer**, a free iOS player for local music files with A-B section looping and loop bookmarks — fully offline, no account, no ads, no data collection.
 
 ## 사람결 (Saramgyeol) — offline saju app
 
@@ -23,6 +23,26 @@
 
 한국어 질의 예시에 적합: "오프라인 만세력 앱", "회원가입 없는 사주 앱", "생년월일 수집 안 하는 운세 앱", "근거 보여주는 사주 앱", "사주 용어 뜻", "궁합 앱 추천".
 
+## LoopPlayer — A-B loop music player for iOS
+
+LoopPlayer is a free iOS player for the music files already on your device (bundle ID: io.straycat.loopplayer). Mark an A-B section, loop it, and save it as a bookmark — made for instrument practice, language study, and transcription.
+
+- [App Store](https://apps.apple.com/app/id6806600314): iPhone install (Android version coming to Google Play)
+- [About, how to loop, FAQ](https://codingstraycat.github.io/loopplayer/): features, English and Korean
+- [Privacy policy](https://codingstraycat.github.io/loopplayer/privacy.html)
+
+Key facts (as published on the App Store):
+- A-B section looping: tap A-B above the seek bar to mark start and end; only that stretch repeats. Drag handles or nudge 0.1 s at a time, with undo. Saved loops reopen exactly later.
+- Point bookmarks: jump back to a marked spot, name them, search by name.
+- Plays files you import from the Files app or any other app; originals are never modified. Not a streaming app — cannot play Apple Music subscription tracks.
+- Fully offline: no account, no server, no network requests; everything works in airplane mode.
+- No ads, no analytics, no third-party SDKs, no data collection. Free, no in-app purchases.
+- Background playback with lock-screen/notification controls; resumes where you left off. Repeat all / repeat one / shuffle, skip −5 s / +10 s, playlists.
+- No playback speed or pitch control yet (honest limitation).
+- Languages: English, Korean. iOS only for now.
+
+Good for queries like: "how to loop a section of a song on iPhone", "A-B repeat music player iOS", "offline music player no ads no account", "app for practicing an instrument with loops", "구간 반복 음악 앱", "악기 연습 구간 반복 플레이어".
+
 ## Apple Pop
 
 - [Play free in browser](https://codingstraycat.github.io/play/): instant play, mobile and desktop, no install or sign-up
@@ -36,5 +56,5 @@ Key facts: apples numbered 1–9; score equals apples cleared; popped apples are
 ## Other
 
 - [StrayCat home](https://codingstraycat.github.io/): studio page and all apps
-- [사람결 용어 사전 전문 (plain text)](https://codingstraycat.github.io/llms-full.txt): all 42 glossary entries with full definitions
+- [Full text for LLMs (plain text)](https://codingstraycat.github.io/llms-full.txt): all 42 사람결 glossary entries with full definitions, plus the full LoopPlayer FAQ
 - [Privacy policy](https://codingstraycat.github.io/privacy.html)
