@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 명식 보기 — 무료 만세력 사주팔자 계산 | 사람결</title>
+<meta name="description" content="생년월일시를 넣으면 브라우저 안에서 바로 사주팔자(연주·월주·일주·시주)와 오행 분포, 십성 개수를 계산합니다. 입력한 생년월일은 이 기기 밖으로 나가지 않습니다. 서버 전송 없음, 회원가입 없음 — 사람결 앱과 같은 절기 기준 만세력 엔진.">
+<link rel="canonical" href="https://codingstraycat.github.io/saramgyeol/myeongsik/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="내 명식 보기 — 무료 만세력 사주팔자 계산">
+<meta property="og:description" content="생년월일이 기기 밖으로 나가지 않는 무료 만세력. 사주팔자·오행 분포·십성 개수를 브라우저에서 바로 계산합니다.">
+<meta property="og:image" content="https://codingstraycat.github.io/saramgyeol/og/landing.png">
+<meta property="og:url" content="https://codingstraycat.github.io/saramgyeol/myeongsik/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "사람결 내 명식 보기",
+  "url": "https://codingstraycat.github.io/saramgyeol/myeongsik/",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "ko",
+  "isPartOf": { "@type": "WebSite", "url": "https://codingstraycat.github.io/saramgyeol/" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "생년월일시를 입력하면 브라우저 안에서 절기 기준 만세력으로 사주팔자(연주·월주·일주·시주)와 오행 분포, 십성 개수를 계산하는 무료 도구. 입력값은 서버로 전송되지 않고 저장되지도 않는다.",
+  "author": { "@type": "Organization", "name": "StrayCat", "url": "https://codingstraycat.github.io/" }
+}
+</script>
+<style>
+  /* 인찰지(印札紙) 톤 — 사람결 앱의 지면 어휘를 웹으로:
+     한지 #E7E0CE(바탕), 먹 #2A241E(글), 주사(朱砂)는 광곽·어미 등 구조에만. */
+  :root {
+    --hanji:#e7e0ce; --hanji-raised:#efe9d9; --meok:#2a241e; --meok-dim:#5d5649;
+    --jusa:#a8482e; --line:#c9c0a9;
+    --el-mok:#3f6b3a; --el-hwa:#a8482e; --el-to:#8a6a2f; --el-geum:#6e6a5e; --el-su:#2f506e;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+         color:var(--meok); background:var(--hanji); line-height:1.7; }
+  main { max-width:680px; margin:0 auto; padding:24px 16px 80px; }
+  header.hero { padding:40px 0 4px; }
+  h1 { font-size:1.7rem; line-height:1.3; margin:0 0 10px; }
+  .tagline { color:var(--meok-dim); margin:0 0 16px; }
+  .privacy { border:2px solid var(--jusa); border-radius:10px; padding:10px 14px; font-size:.92rem; background:var(--hanji-raised); }
+  .privacy strong { color:var(--jusa); }
+  h2 { font-size:1.25rem; border-bottom:2px solid var(--line); padding-bottom:8px; margin-top:48px; }
+  a { color:var(--jusa); }
+
+  /* 입력 폼 */
+  form.birth { margin-top:24px; background:var(--hanji-raised); border:1px solid var(--line); border-radius:14px; padding:18px 16px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px; align-items:center; }
+  .row label.fld { flex:1 1 90px; display:block; font-size:.85rem; font-weight:700; color:var(--meok-dim); }
+  .row input[type=number], .row input[type=time] {
+    display:block; width:100%; margin-top:4px; padding:10px 10px; font-size:1.05rem;
+    border:1px solid var(--line); border-radius:8px; background:#fffdf6; color:var(--meok);
+  }
+  fieldset { border:0; padding:0; margin:0 0 14px; }
+  fieldset legend { font-size:.85rem; font-weight:700; color:var(--meok-dim); margin-bottom:4px; }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; background:#fffdf6; }
+  .seg label { padding:8px 18px; cursor:pointer; font-size:.95rem; }
+  .seg input { position:absolute; opacity:0; }
+  .seg label:has(input:checked) { background:var(--meok); color:var(--hanji); font-weight:700; }
+  .chk { font-size:.95rem; display:inline-flex; align-items:center; gap:6px; cursor:pointer; }
+  .chk input { width:18px; height:18px; accent-color:var(--jusa); }
+  button.go { width:100%; margin-top:6px; padding:14px; font-size:1.1rem; font-weight:800; cursor:pointer;
+              background:var(--meok); color:var(--hanji); border:0; border-radius:10px; }
+  button.go:active { opacity:.85; }
+  .formnote { font-size:.82rem; color:var(--meok-dim); margin:10px 0 0; }
+  .err { color:var(--jusa); font-weight:700; font-size:.95rem; margin-top:10px; display:none; }
+
+  /* 명식판 — 주사 광곽(이중 테두리) */
+  #result { display:none; }
+  .plate { border:3px double var(--jusa); border-radius:6px; padding:14px 10px; margin-top:18px; background:var(--hanji-raised); }
+  .plate-head { text-align:center; font-size:.9rem; color:var(--meok-dim); margin-bottom:10px; }
+  table.msk { width:100%; border-collapse:collapse; table-layout:fixed; text-align:center; }
+  table.msk th { font-size:.8rem; font-weight:700; color:var(--meok-dim); padding:4px 2px; border-bottom:1px solid var(--line); }
+  table.msk td { padding:6px 2px; vertical-align:middle; }
+  .tg { font-size:.72rem; color:var(--meok-dim); min-height:1.2em; display:block; }
+  .tg.me { color:var(--jusa); font-weight:800; }
+  .hanja { font-size:1.9rem; font-weight:800; line-height:1.2; display:block; }
+  .hangul { font-size:.8rem; display:block; color:var(--meok-dim); }
+  .elmark { font-size:.72rem; font-weight:700; display:block; }
+  .el-목 { color:var(--el-mok); } .el-화 { color:var(--el-hwa); } .el-토 { color:var(--el-to); }
+  .el-금 { color:var(--el-geum); } .el-수 { color:var(--el-su); }
+  .nohour { color:var(--line); }
+  .plate-foot { text-align:center; font-size:.85rem; color:var(--meok-dim); margin-top:10px; }
+  .plate-foot b { color:var(--meok); }
+
+  /* 오행 분포 */
+  .bars { margin-top:12px; }
+  .bar-row { display:flex; align-items:center; gap:8px; margin:6px 0; font-size:.95rem; }
+  .bar-row .nm { width:64px; font-weight:700; }
+  .bar-track { flex:1; background:#fffdf6; border:1px solid var(--line); border-radius:6px; height:18px; overflow:hidden; }
+  .bar-fill { height:100%; border-radius:5px 0 0 5px; }
+  .bar-row .ct { width:34px; text-align:right; font-variant-numeric:tabular-nums; }
+  .lacking { font-size:.9rem; color:var(--meok-dim); margin-top:6px; }
+
+  /* 십성 */
+  ul.tengods { list-style:none; padding:0; margin:12px 0 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:8px; }
+  ul.tengods li { background:var(--hanji-raised); border:1px solid var(--line); border-radius:10px; padding:10px 8px; text-align:center; }
+  ul.tengods .n { font-size:1.3rem; font-weight:800; display:block; }
+  ul.tengods a { font-weight:700; text-decoration:none; border-bottom:1px dotted var(--jusa); }
+  .tgnote { font-size:.85rem; color:var(--meok-dim); margin-top:8px; }
+
+  /* 앱 CTA */
+  .appcta { margin-top:28px; border-top:2px solid var(--line); padding-top:18px; }
+  .appcta p { margin:0 0 12px; }
+  .cta { display:inline-block; background:var(--jusa); color:#fffdf6; text-decoration:none; padding:12px 24px; border-radius:10px; font-weight:700; }
+  .cta-sub { font-size:.85rem; color:var(--meok-dim); margin-top:8px; }
+
+  footer { margin-top:72px; font-size:.85rem; color:var(--meok-dim); border-top:1px solid var(--line); padding-top:16px; }
+  footer a { color:var(--meok-dim); }
+  noscript .privacy { border-color:var(--meok); }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <h1>내 명식 보기 <span style="font-size:1rem;color:var(--meok-dim);font-weight:400">— 무료 만세력</span></h1>
+    <p class="tagline">생년월일시를 넣으면 절기 기준 만세력으로 사주팔자(연주·월주·일주·시주)와 오행 분포, 십성 개수를 바로 계산합니다. <a href="/saramgyeol/">사람결 앱</a>과 같은 계산 엔진입니다.</p>
+    <p class="privacy"><strong>입력한 생년월일은 이 기기 밖으로 나가지 않습니다.</strong> 계산은 전부 이 브라우저 안에서 하고, 서버로 보내지 않으며, 기기에 저장하지도 않습니다. 새로고침하면 사라집니다.</p>
+  </header>
+
+  <noscript><p class="privacy" style="margin-top:16px">이 계산기는 브라우저 안에서만 작동하는 JavaScript 도구입니다. JavaScript를 켜면 사용할 수 있습니다.</p></noscript>
+
+  <form class="birth" id="birthForm" autocomplete="off">
+    <fieldset>
+      <legend>달력</legend>
+      <span class="seg">
+        <label><input type="radio" name="calendar" value="solar" checked>양력</label>
+        <label><input type="radio" name="calendar" value="lunar">음력</label>
+      </span>
+      <label class="chk" id="leapWrap" style="display:none;margin-left:10px"><input type="checkbox" id="leap">윤달</label>
+    </fieldset>
+    <div class="row">
+      <label class="fld">년<input type="number" id="y" min="1900" max="2100" placeholder="1990" inputmode="numeric" required></label>
+      <label class="fld">월<input type="number" id="m" min="1" max="12" placeholder="5" inputmode="numeric" required></label>
+      <label class="fld">일<input type="number" id="d" min="1" max="31" placeholder="15" inputmode="numeric" required></label>
+    </div>
+    <div class="row">
+      <label class="fld" style="flex:1 1 140px">태어난 시간<input type="time" id="t" value="12:00"></label>
+      <label class="chk" style="margin-top:18px"><input type="checkbox" id="noTime">시간 몰라요</label>
+    </div>
+    <button class="go" type="submit">명식 계산하기</button>
+    <p class="formnote">성별은 묻지 않습니다 — 명식·오행·십성 개수 계산에는 쓰이지 않기 때문입니다. 시간을 모르면 시주를 뺀 세 기둥으로 계산합니다.</p>
+    <p class="err" id="err"></p>
+  </form>
+
+  <section id="result" aria-live="polite">
+    <h2>명식 — 사주팔자</h2>
+    <div class="plate">
+      <div class="plate-head" id="plateHead"></div>
+      <table class="msk">
+        <thead><tr><th scope="col">시주</th><th scope="col">일주</th><th scope="col">월주</th><th scope="col">연주</th></tr></thead>
+        <tbody>
+          <tr id="rowStem"></tr>
+          <tr id="rowBranch"></tr>
+        </tbody>
+      </table>
+      <div class="plate-foot" id="plateFoot"></div>
+    </div>
+
+    <h2>오행 분포</h2>
+    <div class="bars" id="bars"></div>
+    <p class="lacking" id="lackingNote"></p>
+
+    <h2>십성 개수</h2>
+    <ul class="tengods" id="tengods"></ul>
+    <p class="tgnote">천간과 지지(지장간 본기)의 십성을 다섯 그룹으로 묶어 센 개수입니다. 일간(나 자신)은 세지 않습니다. 각 그룹 이름을 누르면 쉬운 풀이가 열립니다.</p>
+
+    <div class="appcta">
+      <h2 style="margin-top:0;border:0">여기까지가 계산, 해석은 앱에서</h2>
+      <p>이 페이지는 명식 계산까지만 보여 줍니다. <strong>사람결 앱</strong>은 같은 엔진에 진태양시 보정까지 적용하고, 십이운성·지장간·납음·신살, 근거를 보여주는 성격·재물·직업 해석, 57가지 관계 궁합, 오늘의 운세와 대운까지 — 전부 기기 안에서 계산합니다. 앱도 생년월일을 서버로 보내지 않습니다.</p>
+      <a class="cta" href="https://play.google.com/store/apps/details?id=io.straycat.saju">Google Play에서 사람결 설치</a>
+      <p class="cta-sub">Android · 기본 기능 무료 · 회원가입 없음 · 구독 없음</p>
+      <p class="cta-sub">용어가 낯설면 <a href="/saramgyeol/glossary/">사주 용어 사전</a>(42항목)을 먼저 봐도 됩니다.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>사람결(Saramgyeol) · <a href="/saramgyeol/">앱 소개</a> · <a href="/saramgyeol/glossary/">사주 용어 사전</a> · <a href="https://codingstraycat.github.io/saju-legal/privacy.html">개인정보처리방침</a></p>
+    <p>사주 해석은 참고용이며, 의료·법률·투자 판단의 근거가 될 수 없습니다. 이 페이지는 입력값을 수집·저장·전송하지 않습니다.</p>
+    <p>최종 수정: 2026-12-30</p>
+  </footer>
+</main>
+
+<!-- 계산 엔진: 사람결 앱과 같은 만세력 코드에서 계산 함수만 뽑아 번들한 것.
+     소스 엔트리·빌드 커맨드는 src/entry.ts 참조. 해석 원고는 포함되지 않는다. -->
+<script src="./myeongsik.js"></script>
+<script>
+(function () {
+  'use strict';
+  var M = window.SaramgyeolMyeongsik;
+  var form = document.getElementById('birthForm');
+  var err = document.getElementById('err');
+
+  // 음력 선택 시에만 윤달 체크박스 노출
+  var leapWrap = document.getElementById('leapWrap');
+  form.addEventListener('change', function () {
+    var lunar = form.calendar.value === 'lunar';
+    leapWrap.style.display = lunar ? 'inline-flex' : 'none';
+    if (!lunar) document.getElementById('leap').checked = false;
+  });
+  // 시간 몰라요 → 시간 입력 비활성
+  var noTime = document.getElementById('noTime');
+  var timeInput = document.getElementById('t');
+  noTime.addEventListener('change', function () { timeInput.disabled = noTime.checked; });
+
+  var EL_ORDER = ['목', '화', '토', '금', '수'];
+  var EL_HANJA = { '목': '木', '화': '火', '토': '土', '금': '金', '수': '水' };
+  var TG_ORDER = ['비겁', '식상', '재성', '관성', '인성'];
+  var TG_LINK = { '비겁': 'bigeop', '식상': 'siksang', '재성': 'jaeseong', '관성': 'gwanseong', '인성': 'inseong' };
+  var TG_SHORT = { '비겁': '나와 같은 기운', '식상': '내가 내놓는 기운', '재성': '내가 다루는 기운', '관성': '나를 다루는 기운', '인성': '나를 돕는 기운' };
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function pillarCellStem(p, isDay) {
+    if (!p) return '<td class="nohour"><span class="tg">—</span><span class="hanja">·</span><span class="hangul">시간 모름</span></td>';
+    var tg = isDay ? '<span class="tg me">일간(나)</span>'
+                   : '<span class="tg">' + esc(p.tenGodStem || '') + '</span>';
+    return '<td>' + tg +
+      '<span class="hanja el-' + p.stemElement + '">' + esc(p.stemHanja) + '</span>' +
+      '<span class="hangul">' + esc(p.stem) + '</span>' +
+      '<span class="elmark el-' + p.stemElement + '">' + p.stemElement + '(' + EL_HANJA[p.stemElement] + ')</span></td>';
+  }
+  function pillarCellBranch(p) {
+    if (!p) return '<td class="nohour"><span class="hanja">·</span><span class="hangul">&nbsp;</span><span class="tg">&nbsp;</span></td>';
+    return '<td>' +
+      '<span class="hanja el-' + p.branchElement + '">' + esc(p.branchHanja) + '</span>' +
+      '<span class="hangul">' + esc(p.branch) + '</span>' +
+      '<span class="elmark el-' + p.branchElement + '">' + p.branchElement + '(' + EL_HANJA[p.branchElement] + ')</span>' +
+      '<span class="tg">' + esc(p.tenGodBranch || '') + '</span></td>';
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    err.style.display = 'none';
+    var y = parseInt(document.getElementById('y').value, 10);
+    var m = parseInt(document.getElementById('m').value, 10);
+    var d = parseInt(document.getElementById('d').value, 10);
+    if (!y || y < 1900 || y > 2100 || !m || m < 1 || m > 12 || !d || d < 1 || d > 31) {
+      err.textContent = '생년월일을 확인해 주세요 (1900~2100년).';
+      err.style.display = 'block';
+      return;
+    }
+    var input = {
+      year: y, month: m, day: d,
+      calendar: form.calendar.value,
+      // 성별은 명식·오행·십성 개수 계산에 쓰이지 않는다(엔진 실측). 타입 충족용 고정값.
+      gender: 'male'
+    };
+    if (form.calendar.value === 'lunar' && document.getElementById('leap').checked) input.isLeapMonth = true;
+    if (!noTime.checked && timeInput.value) {
+      var hm = timeInput.value.split(':');
+      input.hour = parseInt(hm[0], 10);
+      input.minute = parseInt(hm[1], 10) || 0;
+    }
+
+    var chart;
+    try {
+      chart = M.computeChart(input);
+    } catch (e) {
+      err.textContent = '계산할 수 없는 날짜입니다. 입력을 확인해 주세요.';
+      err.style.display = 'block';
+      return;
+    }
+
+    // 명식판
+    var calLabel = form.calendar.value === 'lunar' ? '음력' + (input.isLeapMonth ? '(윤달)' : '') : '양력';
+    document.getElementById('plateHead').textContent =
+      calLabel + ' ' + y + '년 ' + m + '월 ' + d + '일' +
+      (chart.hasTime ? ' ' + timeInput.value : ' (시간 모름 — 시주 제외)');
+    document.getElementById('rowStem').innerHTML =
+      pillarCellStem(chart.hour, false) + pillarCellStem(chart.day, true) +
+      pillarCellStem(chart.month, false) + pillarCellStem(chart.year, false);
+    document.getElementById('rowBranch').innerHTML =
+      pillarCellBranch(chart.hour) + pillarCellBranch(chart.day) +
+      pillarCellBranch(chart.month) + pillarCellBranch(chart.year);
+    document.getElementById('plateFoot').innerHTML =
+      '일간 <b class="el-' + chart.dayMasterElement + '">' + esc(chart.dayMaster) + '(' +
+      esc(chart.day.stemHanja) + ') · ' + chart.dayMasterElement + '(' + EL_HANJA[chart.dayMasterElement] + ')</b>' +
+      ' &nbsp;·&nbsp; 띠 <b>' + esc(chart.zodiac) + '</b>';
+
+    // 오행 분포
+    var bal = M.computeElementBalance(chart);
+    var total = bal.total || 1;
+    var COLORS = { '목': 'var(--el-mok)', '화': 'var(--el-hwa)', '토': 'var(--el-to)', '금': 'var(--el-geum)', '수': 'var(--el-su)' };
+    var html = '';
+    for (var i = 0; i < EL_ORDER.length; i++) {
+      var el = EL_ORDER[i], n = bal.counts[el];
+      html += '<div class="bar-row"><span class="nm el-' + el + '">' + el + '(' + EL_HANJA[el] + ')</span>' +
+        '<span class="bar-track"><span class="bar-fill" style="width:' + Math.round(n / total * 100) + '%;background:' + COLORS[el] + '"></span></span>' +
+        '<span class="ct">' + n + '개</span></div>';
+    }
+    document.getElementById('bars').innerHTML = html;
+    var lk = document.getElementById('lackingNote');
+    lk.textContent = bal.lacking.length
+      ? (chart.hasTime ? '여덟 글자' : '여섯 글자(시주 제외)') + ' 중 없는 오행: ' + bal.lacking.join(', ') +
+        '. 개수가 0이라고 나쁜 것이 아니라, 분포가 어느 쪽으로 기울었는지 보는 자료입니다.'
+      : '다섯 오행이 모두 한 글자 이상 있는 분포입니다.';
+
+    // 십성 그룹 개수
+    var tg = M.countTenGodGroups(chart);
+    var tgHtml = '';
+    for (var j = 0; j < TG_ORDER.length; j++) {
+      var g = TG_ORDER[j];
+      tgHtml += '<li><a href="/saramgyeol/glossary/' + TG_LINK[g] + '/">' + g + '</a>' +
+        '<span class="n">' + tg[g] + '</span>' +
+        '<span style="font-size:.78rem;color:var(--meok-dim)">' + TG_SHORT[g] + '</span></li>';
+    }
+    document.getElementById('tengods').innerHTML = tgHtml;
+
+    var result = document.getElementById('result');
+    result.style.display = 'block';
+    result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+</script>
+</body>
+</html>

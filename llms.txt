@@ -9,6 +9,7 @@
 - [Google Play](https://play.google.com/store/apps/details?id=io.straycat.saju): Android 설치 (iOS 버전 없음)
 - [앱 소개](https://codingstraycat.github.io/saramgyeol/): 기능·차별점·FAQ
 - [사주 용어 사전](https://codingstraycat.github.io/saramgyeol/glossary/): 십성·십이신살·십이운성 등 42개 용어를 쉬운 말로 — 앱 안의 "길게 눌러 풀이" 사전과 동일한 본문
+- [내 명식 보기 (무료 만세력)](https://codingstraycat.github.io/saramgyeol/myeongsik/): 생년월일시를 넣으면 브라우저 안에서 사주팔자·오행 분포·십성 개수를 바로 계산 — 입력값은 서버로 전송·저장되지 않음, 앱과 같은 절기 기준 엔진
 - [개인정보처리방침](https://codingstraycat.github.io/saju-legal/privacy.html)
 
 핵심 사실 (Play 등록정보 기준):
